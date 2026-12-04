@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разное — Cultmachine</title>
+  <meta name="description" content="Видео вне Warhammer: другие вселенные, масштабы, покрас и эксперименты. Отдельный архив Cultmachine.">
+  <meta name="theme-color" content="#070605">
+  <meta property="og:title" content="Разное — Cultmachine">
+  <meta property="og:description" content="Видео не по Warhammer: другие вселенные, масштабы и эксперименты.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/bg/battle.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="other" data-section="other">
+  <div data-site-header></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero__media" aria-hidden="true">
+        <img src="assets/img/bg/fantasy.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="eyebrow">Вне канона</span>
+          <h1 class="page-hero__title">Разное</h1>
+          <p class="page-hero__lead">
+            Покрас, модели и эксперименты, которые не помещаются в гримдарк.
+            Другие вселенные, масштабы и материалы — всё, что не про Warhammer.
+          </p>
+        </div>
+        <span class="page-hero__aside">Vol. III — Beyond</span>
+      </div>
+    </section>
+
+    <section class="section archive">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filters" id="topicFilters" aria-label="Фильтр по темам"></div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.4"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+            <input id="videoSearch" type="search" placeholder="Поиск по разделу" autocomplete="off" aria-label="Поиск по видео">
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+        <div class="grid-videos" id="videoGrid"></div>
+
+        <p class="archive__note">Здесь живут видео, у которых тема создана с разделом «Разное». Остальной архив — на странице «Видео».</p>
+      </div>
+    </section>
+
+    <section class="section section--line lore-section" id="texts" aria-labelledby="texts-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <div>
+              <span class="eyebrow">Из архива</span>
+              <h2 id="texts-title">Тексты</h2>
+              <p class="section-head__sub">Короткие фанатские зарисовки по лору Warhammer: без цитат из книг, только атмосфера и собственные истории.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lore-grid" id="textGrid"></div>
+
+        <p class="archive__note">Фанатские тексты написаны для этого архива и не являются официальными материалами Games Workshop.</p>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/content.js"></script>
+  <script defer src="assets/js/util.js"></script>
+  <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/videos.js"></script>
+  <script defer src="assets/js/texts.js"></script>
+</body>
+</html>

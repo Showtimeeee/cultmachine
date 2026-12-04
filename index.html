@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cultmachine — гримдарк-архив покраса и музыки</title>
+  <meta name="description" content="Cultmachine — фанатский архив по Warhammer: покрас миниатюр, террейн, техники и атмосферная музыка.">
+  <meta name="theme-color" content="#070605">
+  <meta property="og:title" content="Cultmachine — гримдарк-архив покраса и музыки">
+  <meta property="og:description" content="Покрас миниатюр, террейн и звуки варп-кузницы. Фанатский проект.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/bg/hero.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="home">
+  <div data-site-header></div>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img src="assets/img/bg/hero.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="hero__content">
+        <span class="hero__kicker">Fan archive · MMXXVI</span>
+        <h1 class="hero__title" id="hero-title">
+          Cultmachine
+          <span>Grimdark paint &amp; sound</span>
+        </h1>
+        <p class="hero__lead">
+          Здесь оживают миниатюры, строится террейн и звучит музыка, которой нет.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--blood" href="video.html">
+            Смотреть видео
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="music.html">Слушать музыку</a>
+        </div>
+        <div class="hero__stats" aria-label="Статистика архива">
+          <div class="hero__stat">
+            <b data-stat="videos">06</b>
+            <span>видео</span>
+          </div>
+          <div class="hero__stat">
+            <b data-stat="tracks">04</b>
+            <span>трека</span>
+          </div>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#latest" aria-label="Листать вниз">
+        <span>Descend</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <section class="section" id="latest" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <span class="section-head__num" aria-hidden="true">01</span>
+            <div>
+              <span class="eyebrow">Свежие записи</span>
+              <h2 id="latest-title">Из мастерской</h2>
+              <p class="section-head__sub">Слои краски сохнут, смола воняет, на столе стоят руины. Здесь — последнее, что вышло из культа.</p>
+            </div>
+          </div>
+          <a class="link-more" href="video.html">
+            Все видео
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="grid-videos" id="latestVideos"></div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="topics" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <span class="section-head__num" aria-hidden="true">02</span>
+            <div>
+              <span class="eyebrow">Направления</span>
+              <h2 id="topics-title">Три пути культа</h2>
+              <p class="section-head__sub">Выберите, с чего начать: краска, земля под ногами или алхимия материалов.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid-topics" id="topicsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="container">
+        <div class="split">
+          <figure class="split__media reveal">
+            <img src="assets/img/bg/ravens.jpg" alt="Космодесантники Blood Ravens в бою" loading="lazy">
+            <figcaption>Архив · поле боя</figcaption>
+          </figure>
+          <div class="split__body">
+            <span class="eyebrow">Манифест</span>
+            <h2 id="manifesto-title">Красим не для витрины</h2>
+            <p>
+              Миниатюра живёт на столе, а не в шкафу за стеклом. Поэтому здесь меньше
+              «идеальных» кадров и больше честного процесса: подтёки, перекрасы,
+              испорченная смола и найденный на третьей попытке цвет.
+            </p>
+            <ul class="split__list">
+              <li><b>I</b> Покрас от грунта до финального лака — без секретов.</li>
+              <li><b>II</b> Террейн, который можно ронять, а не только фотографировать.</li>
+              <li><b>III</b> Музыка для тех вечеров, когда слой всё ещё сохнет.</li>
+            </ul>
+            <a class="btn btn--ghost" href="about.html">Что такое Cultmachine</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sound" aria-labelledby="sound-title">
+      <div class="container">
+        <div class="music-feature">
+          <div class="music-feature__intro">
+            <span class="eyebrow">Звук</span>
+            <h2 id="sound-title">Гул машин<br>и голоса варпа</h2>
+            <p>
+              Саундтрек к покрасу: тёмный эмбиент, ритуальные хоры и индустриальные
+              марши. Атмосфера для тех вечеров, когда слой ещё сохнет.
+            </p>
+            <a class="btn btn--ghost btn--small" href="music.html">Весь плейлист</a>
+          </div>
+          <div class="track-list" id="homeTracks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-quote" id="quote" aria-label="Девиз архива">
+      <div class="container container--narrow">
+        <blockquote>
+          В варпе нет тишины. Есть только слои краски, которые ещё не высохли.
+        </blockquote>
+        <cite>Cultmachine · field notes</cite>
+      </div>
+    </section>
+
+    <section class="cta" id="cta" aria-labelledby="cta-title">
+      <div class="cta__bg" aria-hidden="true">
+        <img src="assets/img/bg/fantasy.jpg" alt="" loading="lazy">
+      </div>
+      <div class="container">
+        <span class="eyebrow eyebrow--center">Архив открыт</span>
+        <h2 id="cta-title">Заходи. Кисть уже в руке.</h2>
+        <p>Новые записи выходят по мере высыхания слоёв. Без расписания, без обещаний — только культ.</p>
+        <a class="btn btn--blood" href="video.html">Открыть видеоархив</a>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/content.js"></script>
+  <script defer src="assets/js/util.js"></script>
+  <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/home.js"></script>
+</body>
+</html>
