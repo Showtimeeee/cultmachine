@@ -1,11 +1,30 @@
-This website is completely unofficial and in no way endorsed by Games Workshop Limited.
+CULTMACHINE — фан-архив по Warhammer
+=====================================
+
+Сайт посвящён покрасу миниатюр, террейну и музыке.
 
 <img width="1917" height="826" alt="Screenshot 2026-12-04 135303" src="https://github.com/user-attachments/assets/12d385ce-78d7-40eb-b4a0-3d0431bcafef" />
 
 ---
 
-```bash
-   python server.py 8080
-```
+https://cultmachine.onrender.com/index.html
 
-`http://127.0.0.1:8080`.
+-----
+
+  Видео — покрас, террейн, техники и материалы.
+  
+  Музыка — атмосферные треки для сборки и покраса.
+  
+  Разное — модели вне Warhammer и тексты по лору.
+  
+  Архив — всё в одном месте, без лишнего.
+
+---
+
+  Видео открываются прямо на сайте, а музыка играет
+  в плеере без перехода на другие ресурсы.
+
+---
+
+_Сайт неофициальный и никак не связан с Games Workshop.
+Все права на вселенную Warhammer принадлежат их владельцам._
