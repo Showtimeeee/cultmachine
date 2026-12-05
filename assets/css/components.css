@@ -1015,7 +1015,8 @@
   padding: clamp(22px, 3vw, 34px);
 }
 
-.track-modal__nav {
+.track-modal__nav,
+.video-modal__nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1314,7 +1315,8 @@
     grid-template-columns: 1fr;
   }
 
-  .track-modal__nav {
+  .track-modal__nav,
+  .video-modal__nav {
     padding-right: 0;
   }
 

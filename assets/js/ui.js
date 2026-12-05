@@ -187,7 +187,7 @@ CM.ui = (() => {
             <img src="${esc(cover)}" alt="${esc(video.title)}" loading="lazy" decoding="async" data-fallback="assets/img/thumbs/hero.jpg">
             <span class="video-card__shade" aria-hidden="true"></span>
             <span class="play-badge" aria-hidden="true">${icons.play}</span>
-            ${topic ? `<span class="chip chip--overlay">${esc(topic.title)}</span>` : ""}
+
           </div>
           <div class="video-card__body">
             <div class="video-card__meta">
@@ -340,6 +340,20 @@ CM.ui = (() => {
 
   function openVideoModal(video) {
     const topic = CM.Store.getTopic(video.topicId);
+    const section = topic?.section || "warhammer";
+    const playlist = CM.Store.listVideos({ section });
+    const index = playlist.findIndex((item) => item.id === video.id);
+    const hasNav = playlist.length > 1 && index >= 0;
+    const prevVideo = hasNav ? playlist[(index - 1 + playlist.length) % playlist.length] : null;
+    const nextVideo = hasNav ? playlist[(index + 1) % playlist.length] : null;
+    const nav = hasNav
+      ? `<div class="track-modal__nav video-modal__nav">
+          <button class="track-nav" type="button" data-video-step="-1" title="${esc(prevVideo.title)}" aria-label="\u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u0435 \u0432\u0438\u0434\u0435\u043e: ${esc(prevVideo.title)}">\u2190 \u041d\u0430\u0437\u0430\u0434</button>
+          <span class="track-nav__count">${String(index + 1).padStart(2, "0")} / ${String(playlist.length).padStart(2, "0")}</span>
+          <button class="track-nav" type="button" data-video-step="1" title="${esc(nextVideo.title)}" aria-label="\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0435 \u0432\u0438\u0434\u0435\u043e: ${esc(nextVideo.title)}">\u0414\u0430\u043b\u0435\u0435 \u2192</button>
+        </div>`
+      : "";
+
     const ytId = CM.util.youtubeId(video.youtubeUrl);
     const portrait = CM.util.isShorts(video.youtubeUrl);
     const gallery = (video.gallery || []).filter(Boolean);
@@ -349,10 +363,11 @@ CM.ui = (() => {
           ${ytId ? youtubeEmbed(ytId, video.title, portrait) : `<div class="embed embed--empty">Видео недоступно</div>`}
         </div>
         <div class="video-modal__body">
+          ${nav}
           <div class="video-modal__meta">
-            ${topic ? `<span class="chip">${esc(topic.title)}</span>` : ""}
+
             <time datetime="${esc(video.createdAt || "")}">${esc(formatDate(video.createdAt))}</time>
-            ${video.featured ? `<span class="chip chip--blood">Выбор культа</span>` : ""}
+            ${video.featured ? `<span class="chip chip--blood">Выбор редакции</span>` : ""}
             <button class="share-link" type="button" data-share-video>${icons.share}<span>Поделиться</span></button>
           </div>
           <h2 class="video-modal__title">${esc(video.title)}</h2>
@@ -395,6 +410,19 @@ CM.ui = (() => {
         lightbox(gallery, Number(button.dataset.galleryIndex));
       });
     });
+
+    if (hasNav) {
+      modal.root.querySelectorAll("[data-video-step]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const step = Number(button.getAttribute("data-video-step"));
+          const target = playlist[(index + step + playlist.length) % playlist.length];
+          openVideoModal(target);
+          if (history.replaceState) {
+            history.replaceState(null, "", `#video=${encodeURIComponent(target.slug)}`);
+          }
+        });
+      });
+    }
   }
 
   function shareUrl(video) {

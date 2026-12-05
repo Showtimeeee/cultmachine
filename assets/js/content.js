@@ -52,11 +52,116 @@ CM.content = {
 
   videos: [
     {
+      id: "video-short-0b_li3ZB1dI",
+      topicId: "topic-paint",
+      title: "Короткий шорт: миниатюра в работе",
+      slug: "short-miniatyura-v-rabote-0b",
+      youtubeUrl: "https://youtube.com/shorts/0b_li3ZB1dI",
+      description:
+        "Короткий ролик о процессе покраса: несколько штрихов, которые заметно оживляют миниатюру.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Покрас", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T11:00:00.000Z"
+    },
+    {
+      id: "video-short-zBB0rd5QD0M",
+      topicId: "topic-paint",
+      title: "Короткий шорт: финальные акценты",
+      slug: "short-finalnye-akcenty-zbb0",
+      youtubeUrl: "https://youtube.com/shorts/zBB0rd5QD0M",
+      description:
+        "Небольшой шорт с фокусом на финальных акцентах и деталях, завершающих образ миниатюры.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Детали", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T11:10:00.000Z"
+    },
+    {
+      id: "video-short-iwarBkhAC2k",
+      topicId: "topic-paint",
+      title: "Покрас миниатюры — шорт",
+      slug: "short-pokras-miniatyury-iwar",
+      youtubeUrl: "https://youtube.com/shorts/iwarBkhAC2k",
+      description:
+        "Короткий ролик о покрасе миниатюры: ключевые этапы, цвета и финальный вид модели в кадре.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Покрас", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T10:00:00.000Z"
+    },
+    {
+      id: "video-short-7ABpKy-giZg",
+      topicId: "topic-paint",
+      title: "Миниатюра крупным планом",
+      slug: "short-miniatyura-krupnym-planom",
+      youtubeUrl: "https://youtube.com/shorts/7ABpKy-giZg",
+      description:
+        "Короткое видео с акцентом на деталях миниатюры — фактура, оттенки и аккуратная работа кистью.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Миниатюра", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T10:10:00.000Z"
+    },
+    {
+      id: "video-short-YIVAOt-IkBw",
+      topicId: "topic-paint",
+      title: "Warhammer: рабочий процесс",
+      slug: "short-warhammer-rabochiy-process",
+      youtubeUrl: "https://youtube.com/shorts/YIVAOt-IkBw",
+      description:
+        "Небольшой шорт о процессе работы над миниатюрой: от базовых слоёв до выразительных акцентов.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Процесс", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T10:20:00.000Z"
+    },
+    {
+      id: "video-short-cBedJ6ET0YM",
+      topicId: "topic-paint",
+      title: "Детали и оттенки",
+      slug: "short-detali-i-ottenki",
+      youtubeUrl: "https://youtube.com/shorts/cBedJ6ET0YM",
+      description:
+        "Короткий ролик, где в центре внимания детали покраса, переходы цвета и общее настроение миниатюры.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Покрас", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T10:30:00.000Z"
+    },
+    {
+      id: "video-short-1FUpUlB8dAE",
+      topicId: "topic-paint",
+      title: "Миниатюра в цвете",
+      slug: "short-miniatyura-v-cvete",
+      youtubeUrl: "https://youtube.com/shorts/1FUpUlB8dAE",
+      description:
+        "Шорт с готовой миниатюрой: сочный цвет, контраст и финальные штрихи, которые собирают образ.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Миниатюра", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-05T10:40:00.000Z"
+    },
+    {
       id: "video-other",
       topicId: "topic-other",
       title: "Модель вне Warhammer: с чего начать",
       slug: "model-vne-warhammer",
-      youtubeUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+      youtubeUrl: "https://www.youtube.com/watch?v=emnesbIWRfA&t=53s",
       description:
         "За пределами гримдарка тоже есть жизнь: другие масштабы, другие правила и другие материалы. Разбираем, что изменится, если вы впервые берёте модель из другой вселенной.\n\nГрунт, база, пара акцентов и честный разговор о том, зачем вообще выходить из зоны комфорта. Это тестовая запись раздела «Разное» — замените её своим видео в assets/js/content.js.",
       cover: "assets/img/thumbs/baal.jpg",
@@ -74,7 +179,7 @@ CM.content = {
       topicId: "topic-other",
       title: "Покрас вне Warhammer: базовые слои",
       slug: "pokras-vne-warhammer-bazovye-sloi",
-      youtubeUrl: "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+      youtubeUrl: "https://www.youtube.com/watch?v=vCBLkdrSeuI&t=846s",
       description:
         "Модель из другой вселенной, другой масштаб и другие правила покраса. Начинаем с грунта и базовых слоёв, а заодно разбираем, чем такой покрас отличается от привычного Warhammer.\n\nНикакой магии: ровный слой, понятная палитра и аккуратные акценты. Всё, что нужно, чтобы модель перестала выглядеть пластиковой.",
       cover: "assets/img/thumbs/cadian.jpg",
@@ -92,7 +197,7 @@ CM.content = {
       topicId: "topic-other",
       title: "Смола и металл: подготовка миниатюры",
       slug: "smola-i-metall-podgotovka",
-      youtubeUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+      youtubeUrl: "https://www.youtube.com/watch?v=f3fMPjvgEUo",
       description:
         "Смоляная миниатюра требует подготовки: промывка, удаление облоя, штифты и грунт. Показываю порядок действий, который спасает модель от сколов и кривых стыков.\n\nОтдельно — про металл: чем он отличается от смолы и почему спешка здесь дороже всего.",
       cover: "assets/img/thumbs/battle.jpg",
@@ -113,7 +218,7 @@ CM.content = {
       youtubeUrl: "https://www.youtube.com/shorts/ng7_ZrOZd1w",
       description:
         "Короткое видео Blood Angels. Ролик с YouTube-канала Sipovichit.\n\nПервый настоящий ролик в архиве Cultmachine.",
-      cover: "assets/img/thumbs/cadian.jpg",
+      cover: "",
       gallery: [],
       tags: ["Blood Angels", "Space Marines", "Shorts"],
       featured: true,
@@ -128,7 +233,7 @@ CM.content = {
       youtubeUrl: "https://www.youtube.com/shorts/UL_O4HLFBPk",
       description:
         "Короткое видео Penitent Engine. Ролик с YouTube-канала Sipovichit.\n\nМашина покаяния, металл и огонь — ещё один штрих к архиву.",
-      cover: "assets/img/thumbs/cadian.jpg",
+      cover: "",
       gallery: [],
       tags: ["Penitent Engine", "Shorts", "Sipovichit"],
       featured: false,
@@ -143,48 +248,12 @@ CM.content = {
       youtubeUrl: "https://www.youtube.com/shorts/etTQy2qgDBk",
       description:
         "Короткое видео Grot Bomm. Ролик с YouTube-канала Sipovichit.\n\nЗелёная волна, взрывчатка и немного хаоса.",
-      cover: "assets/img/thumbs/fantasy.jpg",
+      cover: "",
       gallery: [],
       tags: ["Orks", "Grot Bomm", "Shorts"],
       featured: false,
       published: true,
       createdAt: "2026-12-04T20:00:00.000Z"
-    },
-    {
-      id: "video-khorne",
-      topicId: "topic-paint",
-      title: "Берсерки Кхорна: кровь, латунь и ярость",
-      slug: "berserki-khorna",
-      youtubeUrl: "https://www.youtube.com/watch?v=M7lc1UVf-VE",
-      description:
-        "Красный, который не сливается в одно пятно: как разделить броню, латунь и кожу, чтобы миниатюра читалась с игрового стола.\n\nПоказываю слои, точечные высветления и быстрый способ сделать запёкшуюся кровь, которая выглядит старой, а не свежей.",
-      cover: "assets/img/thumbs/khorne.jpg",
-      gallery: [
-        "assets/img/bg/khorne.jpg",
-        "assets/img/bg/cadian.jpg"
-      ],
-      tags: ["Chaos", "Khorne", "броня"],
-      featured: true,
-      published: true,
-      createdAt: "2026-11-19T16:30:00.000Z"
-    },
-    {
-      id: "video-terrain",
-      topicId: "topic-terrain",
-      title: "Руины готического сектора из пенокартона",
-      slug: "ruiny-goticheskogo-sektora",
-      youtubeUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
-      description:
-        "Собираем стол на 1000 очков: руины храма, обрушенные стены и битый камень. Материалы — пенокартон, шпаклёвка, песок и немного терпения.\n\nВнутри — прочные основания, съёмные этажи и покрас, который прощает ошибки. Готовый террейн должен пережить не одну партию.",
-      cover: "assets/img/thumbs/fantasy.jpg",
-      gallery: [
-        "assets/img/bg/fantasy.jpg",
-        "assets/img/bg/battle.jpg"
-      ],
-      tags: ["террейн", "руины", "стол"],
-      featured: true,
-      published: true,
-      createdAt: "2026-11-07T12:00:00.000Z"
     },
     {
       id: "video-weathering",
@@ -244,6 +313,271 @@ CM.content = {
 
   tracks: [
     {
+      id: "track-krov-za-imperatora",
+      title: "Krov za Imperatora",
+      description: "Боевой гимн во имя Императора: суровый ритм, пафос и несгибаемая воля человечества.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/krov-za-imperatora.mp3",
+      cover: "assets/img/covers/krov-za-imperatora.jpg",
+      tags: ["Imperium", "Марш"],
+      published: true,
+      sort: 10,
+      createdAt: "2026-12-05T12:00:00.000Z"
+    },
+    {
+      id: "track-orks-waaagh-dawn-of-war-3",
+      title: "Orks — WAAAGH! (Dawn of War 3)",
+      description: "Громкий и зубодробительный трек во славу орков: хаос, напор и настоящий WAAAGH!.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/orks-waaagh-dawn-of-war-3.mp3",
+      cover: "assets/img/covers/orks-waaagh-dawn-of-war-3.jpg",
+      tags: ["Orks", "WAAAGH"],
+      published: true,
+      sort: 11,
+      createdAt: "2026-12-05T12:01:00.000Z"
+    },
+    {
+      id: "track-pasharebane-nurgl-vladyka-razlozheniya-test",
+      title: "PashaRebane - Nurgl - Vladyka Razlozheniya Test",
+      description: "Тяжёлый, тягучий трек в духе Нургла — атмосфера разложения, болотной мощи и неизбежного упадка.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/pasharebane-nurgl-vladyka-razlozheniya-test.mp3",
+      cover: "assets/img/covers/pasharebane-nurgl-vladyka-razlozheniya-test.jpg",
+      tags: ["Nurgle", "Chaos"],
+      published: true,
+      sort: 12,
+      createdAt: "2026-12-05T12:02:00.000Z"
+    },
+    {
+      id: "track-begi-gretchin",
+      title: "Беги, Гретчин",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/begi-gretchin.mp3",
+      cover: "assets/img/covers/begi-gretchin.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 13,
+      createdAt: "2026-12-05T12:03:00.000Z"
+    },
+    {
+      id: "track-boevoy-gimn-kapitana-tita",
+      title: "Боевой гимн капитана Тита",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/boevoy-gimn-kapitana-tita.mp3",
+      cover: "assets/img/covers/boevoy-gimn-kapitana-tita.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 14,
+      createdAt: "2026-12-05T12:04:00.000Z"
+    },
+    {
+      id: "track-bolter-zharkiy",
+      title: "Болтер Жаркий",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/bolter-zharkiy.mp3",
+      cover: "assets/img/covers/bolter-zharkiy.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 15,
+      createdAt: "2026-12-05T12:05:00.000Z"
+    },
+    {
+      id: "track-varboss-idet",
+      title: "Варбосс идёт",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/varboss-idet.mp3",
+      cover: "assets/img/covers/varboss-idet.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 16,
+      createdAt: "2026-12-05T12:06:00.000Z"
+    },
+    {
+      id: "track-gornilo-stali",
+      title: "Горнило Стали",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/gornilo-stali.mp3",
+      cover: "assets/img/covers/gornilo-stali.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 17,
+      createdAt: "2026-12-05T12:07:00.000Z"
+    },
+    {
+      id: "track-grimdark-shturm",
+      title: "Гримдарк штурм",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/grimdark-shturm.mp3",
+      cover: "assets/img/covers/grimdark-shturm.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 18,
+      createdAt: "2026-12-05T12:08:00.000Z"
+    },
+    {
+      id: "track-klyatva-ultramarinov",
+      title: "Клятва Ультрамаринов",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/klyatva-ultramarinov.mp3",
+      cover: "assets/img/covers/klyatva-ultramarinov.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 19,
+      createdAt: "2026-12-05T12:09:00.000Z"
+    },
+    {
+      id: "track-kovanyy-shepot",
+      title: "Кованый Шепот",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/kovanyy-shepot.mp3",
+      cover: "assets/img/covers/kovanyy-shepot.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 20,
+      createdAt: "2026-12-05T12:10:00.000Z"
+    },
+    {
+      id: "track-militant-apostol-matios-zhiliman",
+      title: "Милитант апостол Матиос-Жилиман",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/militant-apostol-matios-zhiliman.mp3",
+      cover: "assets/img/covers/militant-apostol-matios-zhiliman.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 21,
+      createdAt: "2026-12-05T12:11:00.000Z"
+    },
+    {
+      id: "track-purpurnyy-varp",
+      title: "Пурпурный Варп",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/purpurnyy-varp.mp3",
+      cover: "assets/img/covers/purpurnyy-varp.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 22,
+      createdAt: "2026-12-05T12:12:00.000Z"
+    },
+    {
+      id: "track-siniy-dym",
+      title: "Синий дым",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/siniy-dym.mp3",
+      cover: "assets/img/covers/siniy-dym.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 23,
+      createdAt: "2026-12-05T12:13:00.000Z"
+    },
+    {
+      id: "track-tehnomant",
+      title: "Техномант",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/tehnomant.mp3",
+      cover: "assets/img/covers/tehnomant.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 24,
+      createdAt: "2026-12-05T12:14:00.000Z"
+    },
+    {
+      id: "track-tifus-i-poleteli-muhi",
+      title: "Тифус и полетели мухи",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/tifus-i-poleteli-muhi.mp3",
+      cover: "assets/img/covers/tifus-i-poleteli-muhi.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 25,
+      createdAt: "2026-12-05T12:15:00.000Z"
+    },
+    {
+      id: "track-tot-kogo-mnogo",
+      title: "Тот, Кого Много",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/tot-kogo-mnogo.mp3",
+      cover: "assets/img/covers/tot-kogo-mnogo.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 26,
+      createdAt: "2026-12-05T12:16:00.000Z"
+    },
+    {
+      id: "track-sharoukin-nemaya-mera",
+      title: "Шароукин -Немая мера",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/sharoukin-nemaya-mera.mp3",
+      cover: "assets/img/covers/sharoukin-nemaya-mera.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 27,
+      createdAt: "2026-12-05T12:17:00.000Z"
+    },
+    {
+      id: "track-eksodus",
+      title: "Эксодус",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/eksodus.mp3",
+      cover: "assets/img/covers/eksodus.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 28,
+      createdAt: "2026-12-05T12:18:00.000Z"
+    },
+    {
+      id: "track-ya-liniya",
+      title: "Я — Линия",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/ya-liniya.mp3",
+      cover: "assets/img/covers/ya-liniya.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 29,
+      createdAt: "2026-12-05T12:19:00.000Z"
+    },
+    {
+      id: "track-yarrik",
+      title: "Яррик",
+      description: "Атмосферный трек из архива Cultmachine: мрачное настроение, тяжёлый ритм и дух далёкого будущего.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/yarrik.mp3",
+      cover: "assets/img/covers/yarrik.jpg",
+      tags: ["Warhammer", "Archive"],
+      published: true,
+      sort: 30,
+      createdAt: "2026-12-05T12:20:00.000Z"
+    },
+    {
+      id: "track-tank-leman-rus-tragicheskiy-ekipazh",
+      title: "танк леман рус трагический экипаж",
+      description: "Тяжёлый индустриальный трек с механическим напором — как гул танковой колонны Империума.",
+      youtubeUrl: "",
+      audioUrl: "assets/audio/tank-leman-rus-tragicheskiy-ekipazh.mp3",
+      cover: "assets/img/covers/tank-leman-rus-tragicheskiy-ekipazh.jpg",
+      tags: ["Imperium", "Танки"],
+      published: true,
+      sort: 31,
+      createdAt: "2026-12-05T12:21:00.000Z"
+    },
+
+    {
       id: "track-kadiya-stoit",
       title: "Кадия стоит",
       description: "Valkira — «Кадия стоит». Песня о последнем рубеже: тяжёлый ритм и обречённая решимость.",
@@ -267,54 +601,6 @@ CM.content = {
       sort: 0,
       createdAt: "2026-12-04T12:00:00.000Z"
     },
-    {
-      id: "track-machine-god",
-      title: "Litany of the Machine God",
-      description: "Тёмный эмбиент для долгой сборки. Гул сервоприводов, низкие хоры и редкие удары металла.",
-      youtubeUrl: "https://www.youtube.com/watch?v=5qap5aO4i9A",
-      audioUrl: "",
-      cover: "assets/img/thumbs/cadian.jpg",
-      tags: ["dark ambient", "ритуал"],
-      published: true,
-      sort: 1,
-      createdAt: "2026-11-25T21:00:00.000Z"
-    },
-    {
-      id: "track-warp-choir",
-      title: "Warp Choir",
-      description: "Хор, который слышит только варп. Медленное наслоение голосов и искажённый орган.",
-      youtubeUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      audioUrl: "",
-      cover: "assets/img/thumbs/khorne.jpg",
-      tags: ["ritual", "хор"],
-      published: true,
-      sort: 2,
-      createdAt: "2026-11-10T20:00:00.000Z"
-    },
-    {
-      id: "track-ash-of-cadia",
-      title: "Ash of Cadia",
-      description: "Индустриальный марш на руинах мира. Металлические перкуссии и сирены на горизонте.",
-      youtubeUrl: "https://www.youtube.com/watch?v=M7lc1UVf-VE",
-      audioUrl: "",
-      cover: "assets/img/thumbs/battle.jpg",
-      tags: ["industrial", "марш"],
-      published: true,
-      sort: 3,
-      createdAt: "2026-10-22T19:40:00.000Z"
-    },
-    {
-      id: "track-hymn-cult",
-      title: "Hymn of the Cult",
-      description: "Гимн для финального слоя лака. Тяжёлые струнные, женский вокал без слов и долгий финал.",
-      youtubeUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
-      audioUrl: "",
-      cover: "assets/img/thumbs/baal.jpg",
-      tags: ["neoclassical", "гимн"],
-      published: true,
-      sort: 4,
-      createdAt: "2026-10-01T18:10:00.000Z"
-    }
   ],
 
   texts: [
