@@ -300,6 +300,13 @@
   animation: fadeUp 1.1s 0.28s var(--ease) both;
 }
 
+.hero__quiz-link {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  animation: fadeUp 1.1s 0.34s var(--ease) both;
+}
+
 .hero__stats {
   display: flex;
   align-items: stretch;

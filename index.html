@@ -43,6 +43,9 @@
           </a>
           <a class="btn btn--ghost" href="music.html">Слушать музыку</a>
         </div>
+        <div class="hero__quiz-link">
+          <a class="btn btn--gold" href="#quiz">Кто для тебя Император?</a>
+        </div>
         <div class="hero__stats" aria-label="Статистика архива">
           <div class="hero__stat">
             <b data-stat="videos">06</b>
@@ -59,6 +62,7 @@
         <i aria-hidden="true"></i>
       </a>
     </section>
+
 
     <section class="section" id="latest" aria-labelledby="latest-title">
       <div class="container">
@@ -148,6 +152,21 @@
       </div>
     </section>
 
+    <section class="section section--line quiz-section" id="quiz" aria-labelledby="quiz-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <div class="section-head__main">
+            <div>
+              <span class="eyebrow">Интерактив</span>
+              <h2 id="quiz-title">Кто для тебя Император?</h2>
+              <p class="section-head__sub">Император — фигура противоречивая. Для кого-то он бог, для кого-то — трагедия на Золотом Троне. Пройди короткий тест и узнай, какая точка зрения тебе ближе.</p>
+            </div>
+          </div>
+        </div>
+        <div class="quiz" id="emperorQuiz"></div>
+      </div>
+    </section>
+
     <section class="cta" id="cta" aria-labelledby="cta-title">
       <div class="cta__bg" aria-hidden="true">
         <img src="assets/img/bg/fantasy.jpg" alt="" loading="lazy">
@@ -170,5 +189,6 @@
   <script defer src="assets/js/store.js"></script>
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/home.js"></script>
+  <script defer src="assets/js/quiz.js"></script>
 </body>
 </html>
