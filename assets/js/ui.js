@@ -27,7 +27,8 @@ CM.ui = (() => {
     share: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="2.4" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="12" r="2.4" stroke="currentColor" stroke-width="1.3"/><circle cx="18" cy="19" r="2.4" stroke="currentColor" stroke-width="1.3"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.3"/></svg>`,
     logout: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9" stroke="currentColor" stroke-width="1.3"/></svg>`,
     check: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 5 5L20 6" stroke="currentColor" stroke-width="1.5"/></svg>`,
-    alert: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="1.3"/><path d="M12 9v5M12 17v.5" stroke="currentColor" stroke-width="1.4"/></svg>`
+    alert: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="1.3"/><path d="M12 9v5M12 17v.5" stroke="currentColor" stroke-width="1.4"/></svg>`,
+    fav: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.5 14 9l5 .7-3.7 3.5.9 5.3-4.2-2.4L7.8 18.5l.9-5.3L5 9.7 10 9l2-4.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`
   };
 
   function headerTemplate(page) {
@@ -177,27 +178,49 @@ CM.ui = (() => {
     return video.cover || CM.util.youtubeThumb(video.youtubeUrl) || "assets/img/thumbs/hero.jpg";
   }
 
+  function favButton(type, id) {
+    const active = !!(CM.favorites && CM.favorites.has(type, id));
+    const label = active ? "Убрать из избранного" : "В избранное";
+    return `<button class="fav-btn ${active ? "is-active" : ""}" type="button" data-fav-toggle="${esc(type)}:${esc(id)}" aria-pressed="${active ? "true" : "false"}" aria-label="${label}" title="${label}">${icons.fav}</button>`;
+  }
+
+  function syncFavButtons(root = document) {
+    if (!CM.favorites) return;
+    root.querySelectorAll("[data-fav-toggle]").forEach((btn) => {
+      const raw = btn.getAttribute("data-fav-toggle") || "";
+      const parts = raw.split(":");
+      const type = parts.shift();
+      const id = parts.join(":");
+      const active = CM.favorites.has(type, id);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      const label = active ? "Убрать из избранного" : "В избранное";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+  }
+
   function videoCard(video, index = 0) {
     const topic = CM.Store.getTopic(video.topicId);
     const cover = videoCover(video);
     return `
       <article class="video-card reveal" style="--i:${index}">
+        ${favButton("video", video.id)}
         <a class="video-card__link" href="video.html?v=${encodeURIComponent(video.slug)}" data-video-open="${esc(video.slug)}">
           <div class="video-card__media">
             <img src="${esc(cover)}" alt="${esc(video.title)}" loading="lazy" decoding="async" data-fallback="assets/img/thumbs/hero.jpg">
             <span class="video-card__shade" aria-hidden="true"></span>
             <span class="play-badge" aria-hidden="true">${icons.play}</span>
-
           </div>
           <div class="video-card__body">
             <div class="video-card__meta">
               <time datetime="${esc(video.createdAt || "")}">${esc(formatDate(video.createdAt))}</time>
               <span class="dot" aria-hidden="true"></span>
-              <span>${esc((video.tags && video.tags[0]) || "архив")}</span>
+              <span>${esc((video.tags && video.tags[0]) || "Архив")}</span>
             </div>
             <h3 class="video-card__title">${esc(video.title)}</h3>
             <p class="video-card__text">${esc(truncate(video.description, 120))}</p>
-            <span class="video-card__more">Смотреть запись ${icons.arrow}</span>
+            <span class="video-card__more">Смотреть сюжет ${icons.arrow}</span>
           </div>
         </a>
       </article>`;
@@ -236,13 +259,15 @@ CM.ui = (() => {
           <span class="track__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="track__listen">Слушать</span>
         </button>
+        ${favButton("track", track.id)}
       </article>`;
   }
 
   function textCard(text, index = 0) {
     return `
       <article class="lore-card reveal" style="--i:${index}">
-        <span class="lore-card__mark" aria-hidden="true">“</span>
+        ${favButton("text", text.id)}
+        <span class="lore-card__mark" aria-hidden="true">⟁</span>
         <span class="lore-card__source">${esc(text.source)}</span>
         <h3 class="lore-card__title">${esc(text.title)}</h3>
         <p class="lore-card__text">${esc(truncate(text.body, 220))}</p>
@@ -368,6 +393,7 @@ CM.ui = (() => {
 
             <time datetime="${esc(video.createdAt || "")}">${esc(formatDate(video.createdAt))}</time>
             ${video.featured ? `<span class="chip chip--blood">Выбор редакции</span>` : ""}
+            ${favButton("video", video.id)}
             <button class="share-link" type="button" data-share-video>${icons.share}<span>Поделиться</span></button>
           </div>
           <h2 class="video-modal__title">${esc(video.title)}</h2>
@@ -494,6 +520,9 @@ CM.ui = (() => {
           <h2 class="track-modal__title">${esc(track.title)}</h2>
           <div class="prose prose--small">${paragraphs(track.description)}</div>
           ${track.tags?.length ? `<div class="tag-row">${track.tags.map((tag) => `<span class="tag">#${esc(tag)}</span>`).join("")}</div>` : ""}
+          <div class="track-modal__actions">
+            ${favButton("track", track.id)}
+          </div>
           <div class="track-modal__player" data-modal-focus tabindex="-1">
             ${
               hasAudio
@@ -523,7 +552,10 @@ CM.ui = (() => {
     const body = `
       <article class="lore-reader">
         <span class="eyebrow">${esc(text.source)}</span>
-        <h2 class="lore-reader__title">${esc(text.title)}</h2>
+        <div class="lore-reader__head">
+          <h2 class="lore-reader__title">${esc(text.title)}</h2>
+          ${favButton("text", text.id)}
+        </div>
         <div class="prose lore-reader__prose">${paragraphs(text.body)}</div>
         <p class="lore-reader__note">Фанатский текст, написанный для Cultmachine. Не является официальным материалом Games Workshop.</p>
       </article>`;
@@ -657,6 +689,8 @@ CM.ui = (() => {
     lightbox,
     toast,
     observeReveals,
-    paragraphs
+    paragraphs,
+    favButton,
+    syncFavButtons
   };
 })();

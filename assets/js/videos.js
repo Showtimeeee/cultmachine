@@ -8,14 +8,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     await CM.Store.init();
   } catch {
-    // store уже отдал демо-контент при ошибке
+    // store сам отработает на content.js
   }
 
   const params = new URLSearchParams(location.search);
   const section = document.body.dataset.section || "warhammer";
   const state = {
     topic: params.get("topic") || "all",
-    query: ""
+    query: "",
+    favOnly: params.get("fav") === "1"
   };
 
   const topics = CM.Store.listTopics({ section });
@@ -24,34 +25,56 @@ document.addEventListener("DOMContentLoaded", async () => {
   const counter = document.getElementById("resultCount");
   const search = document.getElementById("videoSearch");
 
+  function syncUrl() {
+    const url = new URL(location.href);
+    if (state.topic === "all") url.searchParams.delete("topic");
+    else url.searchParams.set("topic", state.topic);
+    if (state.favOnly) url.searchParams.set("fav", "1");
+    else url.searchParams.delete("fav");
+    if (state.query) url.searchParams.set("q", state.query);
+    else url.searchParams.delete("q");
+    url.searchParams.delete("v");
+    history.replaceState(null, "", url);
+  }
+
   function renderFilters() {
     if (!filters) return;
-    const all = [{ slug: "all", title: "Все записи" }, ...topics];
+    const all = [{ slug: "all", title: "Все разделы" }, ...topics];
+    const favActive = state.favOnly;
     filters.innerHTML = all
       .map(
-        (topic) => `<button class="filter ${state.topic === topic.slug ? "is-active" : ""}" type="button" data-topic-filter="${CM.util.escapeHtml(topic.slug)}">
+        (topic) => `<button class="filter ${!favActive && state.topic === topic.slug ? "is-active" : ""}" type="button" data-topic-filter="${CM.util.escapeHtml(topic.slug)}">
           ${CM.util.escapeHtml(topic.title)}
         </button>`
       )
-      .join("");
+      .join("") +
+      `<button class="filter filter--fav ${favActive ? "is-active" : ""}" type="button" data-fav-filter="1" aria-pressed="${favActive ? "true" : "false"}">★ Избранное</button>`;
 
     filters.querySelectorAll("[data-topic-filter]").forEach((button) => {
       button.addEventListener("click", () => {
         state.topic = button.getAttribute("data-topic-filter");
-        const url = new URL(location.href);
-        if (state.topic === "all") url.searchParams.delete("topic");
-        else url.searchParams.set("topic", state.topic);
-        url.searchParams.delete("v");
-        history.replaceState(null, "", url);
+        state.favOnly = false;
+        syncUrl();
         renderFilters();
         render();
       });
     });
+
+    const favBtn = filters.querySelector("[data-fav-filter]");
+    if (favBtn) {
+      favBtn.addEventListener("click", () => {
+        state.favOnly = !state.favOnly;
+        syncUrl();
+        renderFilters();
+        render();
+      });
+    }
   }
 
   function matches(video) {
     const topic = CM.Store.getTopic(video.topicId);
-    if (state.topic !== "all" && topic?.slug !== state.topic) return false;
+    if (state.favOnly && !(CM.favorites && CM.favorites.has("video", video.id))) return false;
+    if (!state.favOnly && state.topic !== "all" && topic?.slug !== state.topic) return false;
     if (!state.query) return true;
 
     const haystack = [
@@ -72,29 +95,20 @@ document.addEventListener("DOMContentLoaded", async () => {
       ? videos.map((video, index) => CM.ui.videoCard(video, index)).join("")
       : `<div class="empty archive__empty">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="m4 18 5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="1.2"/></svg>
-          <h3>${section === "other" ? "Здесь пока пусто" : "Ничего не найдено"}</h3>
+          <h3>${state.favOnly ? "В избранном пока пусто" : (section === "other" ? "Здесь пока пусто" : "Ничего не найдено")}</h3>
           <p>${
-            section === "other"
-              ? "Добавьте тему в assets/js/content.js с разделом «Разное» — её видео появятся на этой странице."
-              : "Попробуйте другую тему или запрос. Возможно, эта запись ещё сохнет в мастерской."
+            state.favOnly
+              ? "Нажми звёздочку на видео, и оно появится здесь."
+              : (section === "other"
+                ? "Добавь видео в assets/js/content.js в раздел «Другое» — и оно появится на этой странице."
+                : "Попробуй другой запрос или сбрось фильтр. Всё, что уже снято, лежит в разделе ниже.")
           }</p>
-          ${section === "other" ? `<a class="btn btn--ghost btn--small" href="video.html">Смотреть основной архив</a>` : ""}
+          ${section === "other" && !state.favOnly ? `<a class="btn btn--ghost btn--small" href="video.html">Смотреть основной архив</a>` : ""}
         </div>`;
 
-    counter.textContent = `${videos.length} ${CM.ui.plural(videos.length, "запись", "записи", "записей")} ${section === "other" ? "вне канона" : "в архиве"}`;
+    counter.textContent = `${videos.length} ${CM.ui.plural(videos.length, "сюжет", "сюжета", "сюжетов")} ${section === "other" ? "вне архива" : "в архиве"}`;
     CM.ui.observeReveals(grid);
-
-    if (state.query) {
-      const url = new URL(location.href);
-      url.searchParams.set("q", state.query);
-      history.replaceState(null, "", url);
-    } else {
-      const url = new URL(location.href);
-      if (url.searchParams.has("q")) {
-        url.searchParams.delete("q");
-        history.replaceState(null, "", url);
-      }
-    }
+    syncUrl();
   }
 
   if (search) {
@@ -111,6 +125,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderFilters();
   render();
+
+  document.addEventListener("cm:favorites", () => {
+    if (state.favOnly) render();
+  });
 
   const deepLink = params.get("v");
   if (deepLink) {

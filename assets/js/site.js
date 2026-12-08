@@ -7,6 +7,24 @@ window.CM = window.CM || {};
 (() => {
   function bindGlobalOpeners() {
     document.addEventListener("click", (event) => {
+      const favBtn = event.target.closest("[data-fav-toggle]");
+      if (favBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        const raw = favBtn.getAttribute("data-fav-toggle") || "";
+        const parts = raw.split(":");
+        const type = parts.shift();
+        const id = parts.join(":");
+        if (CM.favorites && type && id) {
+          const active = CM.favorites.toggle(type, id);
+          CM.ui.syncFavButtons(document);
+          if (CM.ui.toast) {
+            CM.ui.toast(active ? "Добавлено в избранное" : "Убрано из избранного", "success", 1600);
+          }
+        }
+        return;
+      }
+
       const videoLink = event.target.closest("[data-video-open]");
       if (videoLink) {
         const slug = videoLink.getAttribute("data-video-open");
