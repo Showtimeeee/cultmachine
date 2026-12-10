@@ -1,5 +1,5 @@
 /* =========================================================
-   CULTMACHINE — тексты на странице «Другое»
+   CULTMACHINE — хроники на странице «Другое»
    ========================================================= */
 
 window.CM = window.CM || {};
@@ -40,9 +40,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     if (!bar) return;
     bar.innerHTML = `
-      <button class="filter ${!state.favOnly ? "is-active" : ""}" type="button" data-text-filter="all">Все тексты</button>
+      <button class="filter ${!state.favOnly ? "is-active" : ""}" type="button" data-text-filter="all">Все хроники</button>
       <button class="filter filter--fav ${state.favOnly ? "is-active" : ""}" type="button" data-text-filter="fav" aria-pressed="${state.favOnly ? "true" : "false"}">★ Избранное</button>
-      <button class="filter filter--random" type="button" data-text-random="1"><span aria-hidden="true">↯</span> Случайная запись</button>
+      <button class="filter filter--random" type="button" data-text-random="1"><span aria-hidden="true">↯</span> Случайная хроника</button>
     `;
     bar.querySelectorAll("[data-text-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     grid.innerHTML = texts.length
       ? texts.map((text, index) => CM.ui.textCard(text, index)).join("")
       : `<div class="empty" style="grid-column:1/-1">
-          <h3>${state.favOnly ? "В избранном пока пусто" : "Текстов пока нет"}</h3>
-          <p>${state.favOnly ? "Нажми звёздочку у текста, и он появится здесь." : "Добавь запись в массив texts в assets/js/content.js."}</p>
+          <h3>${state.favOnly ? "В избранном пока пусто" : "Хроник пока нет"}</h3>
+          <p>${state.favOnly ? "Нажми звёздочку у хроники, и она появится здесь." : "Добавь запись в массив texts в assets/js/content.js."}</p>
         </div>`;
     renderFilter();
     CM.ui.observeReveals(document);

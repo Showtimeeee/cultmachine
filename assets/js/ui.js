@@ -264,10 +264,13 @@ CM.ui = (() => {
   }
 
   function textCard(text, index = 0) {
+    const media = text.image
+      ? `<div class="lore-card__media" aria-hidden="true"><img src="${esc(text.image)}" alt="" loading="lazy" decoding="async"><span class="lore-card__shade"></span></div>`
+      : `<span class="lore-card__mark" aria-hidden="true">⟁</span>`;
     return `
-      <article class="lore-card reveal" style="--i:${index}">
+      <article class="lore-card reveal ${text.image ? "lore-card--has-image" : ""}" style="--i:${index}">
         ${favButton("text", text.id)}
-        <span class="lore-card__mark" aria-hidden="true">⟁</span>
+        ${media}
         <span class="lore-card__source">${esc(text.source)}</span>
         <h3 class="lore-card__title">${esc(text.title)}</h3>
         <p class="lore-card__text">${esc(truncate(text.body, 220))}</p>
@@ -642,21 +645,51 @@ CM.ui = (() => {
     }
   }
 
-function openTextModal(text) {
+  function openTextModal(text) {
+    const playlist = CM.Store.listTexts();
+    const index = playlist.findIndex((item) => item.id === text.id);
+    const hasNav = playlist.length > 1 && index >= 0;
+    const prevText = hasNav ? playlist[(index - 1 + playlist.length) % playlist.length] : null;
+    const nextText = hasNav ? playlist[(index + 1) % playlist.length] : null;
+    const nav = hasNav
+      ? `<div class="track-modal__nav lore-reader__nav">
+          <button class="track-nav" type="button" data-text-step="-1" title="${esc(prevText.title)}" aria-label="Предыдущий текст: ${esc(prevText.title)}">← Назад</button>
+          <span class="track-nav__count">${String(index + 1).padStart(2, "0")} / ${String(playlist.length).padStart(2, "0")}</span>
+          <button class="track-nav" type="button" data-text-step="1" title="${esc(nextText.title)}" aria-label="Следующий текст: ${esc(nextText.title)}">Далее →</button>
+        </div>`
+      : "";
+
+    const bg = text.image
+      ? `<div class="lore-reader__bg" aria-hidden="true"><img src="${esc(text.image)}" alt=""><span class="lore-reader__bg-shade"></span></div>`
+      : "";
     const body = `
-      <article class="lore-reader">
-        <span class="eyebrow">${esc(text.source)}</span>
-        <div class="lore-reader__head">
-          <h2 class="lore-reader__title">${esc(text.title)}</h2>
-          ${favButton("text", text.id)}
+      <article class="lore-reader ${text.image ? "lore-reader--has-bg" : ""}">
+        ${bg}
+        <div class="lore-reader__content">
+          <span class="eyebrow">${esc(text.source)}</span>
+          <div class="lore-reader__head">
+            <h2 class="lore-reader__title">${esc(text.title)}</h2>
+            ${favButton("text", text.id)}
+          </div>
+          ${nav}
+          <div class="prose lore-reader__prose">${paragraphs(text.body)}</div>
+          <p class="lore-reader__note">Фанатский текст, написанный для Cultmachine. Не является официальным материалом Games Workshop.</p>
         </div>
-        <div class="prose lore-reader__prose">${paragraphs(text.body)}</div>
-        <p class="lore-reader__note">Фанатский текст, написанный для Cultmachine. Не является официальным материалом Games Workshop.</p>
       </article>`;
-    openModal({ title: text.title, body, className: "modal--lore" });
+    const modal = openModal({ title: text.title, body, className: "modal--lore" });
+
+    if (hasNav) {
+      modal.root.querySelectorAll("[data-text-step]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const step = Number(button.getAttribute("data-text-step"));
+          const target = playlist[(index + step + playlist.length) % playlist.length];
+          openTextModal(target);
+        });
+      });
+    }
   }
 
-  function paragraphs(text) {
+function paragraphs(text) {
     return String(text || "")
       .split(/\n{2,}/)
       .filter(Boolean)
