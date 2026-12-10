@@ -17,6 +17,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   const params = new URLSearchParams(location.search);
   const state = { favOnly: params.get("fav") === "1" };
 
+  function filteredTracks() {
+    return allTracks.filter((t) => !state.favOnly || (CM.favorites && CM.favorites.has("track", t.id)));
+  }
+
+  function pickRandom() {
+    const pool = filteredTracks();
+    const source = pool.length ? pool : allTracks;
+    if (!source.length) return;
+    const pick = source[Math.floor(Math.random() * source.length)];
+    CM.ui.openTrackModal(pick);
+  }
+
   function renderFilter() {
     let bar = document.getElementById("musicFilters");
     if (!bar && list && list.parentNode) {
@@ -29,6 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     bar.innerHTML = `
       <button class="filter ${!state.favOnly ? "is-active" : ""}" type="button" data-music-filter="all">Все треки</button>
       <button class="filter filter--fav ${state.favOnly ? "is-active" : ""}" type="button" data-music-filter="fav" aria-pressed="${state.favOnly ? "true" : "false"}">★ Избранное</button>
+      <button class="filter filter--random" type="button" data-music-random="1"><span aria-hidden="true">↯</span> Случайный трек</button>
     `;
     bar.querySelectorAll("[data-music-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -40,10 +53,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         render();
       });
     });
+    const randomBtn = bar.querySelector("[data-music-random]");
+    if (randomBtn) randomBtn.addEventListener("click", pickRandom);
   }
 
   function render() {
-    const tracks = allTracks.filter((t) => !state.favOnly || (CM.favorites && CM.favorites.has("track", t.id)));
+    const tracks = filteredTracks();
     if (count) {
       count.textContent = `${tracks.length} ${CM.ui.plural(tracks.length, "композиция", "композиции", "композиций")} ${state.favOnly ? "в избранном" : "в архиве"}`;
     }

@@ -123,6 +123,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
   }
 
+  function pickRandom() {
+    const pool = CM.Store.listVideos({ section }).filter(matches);
+    const list = pool.length ? pool : CM.Store.listVideos({ section });
+    if (!list.length) return;
+    const pick = list[Math.floor(Math.random() * list.length)];
+    CM.ui.openVideoModal(pick);
+  }
+
+  const toolbar = document.querySelector(".toolbar");
+  if (toolbar) {
+    const randomBtn = document.createElement("button");
+    randomBtn.type = "button";
+    randomBtn.className = "btn btn--ghost btn--small toolbar__random";
+    randomBtn.innerHTML = '<span aria-hidden="true">↯</span> Случайное видео';
+    randomBtn.addEventListener("click", pickRandom);
+    toolbar.appendChild(randomBtn);
+  }
+
   renderFilters();
   render();
 

@@ -353,7 +353,7 @@ CM.ui = (() => {
     const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
     return `<div class="embed-block ${portrait ? "embed-block--portrait" : ""}">
       <div class="embed ${portrait ? "embed--portrait" : ""}">
-        <iframe src="https://www.youtube.com/embed/${esc(videoId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+        <iframe src="https://www.youtube.com/embed/${esc(videoId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&controls=0&disablekb=1"
           title="${esc(title || "Видео")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
       </div>
@@ -493,7 +493,26 @@ CM.ui = (() => {
     toast(copied ? "Ссылка на видео скопирована" : "Не удалось скопировать ссылку", copied ? "success" : "error");
   }
 
-  function openTrackModal(track) {
+    const PLAYER_KEY = "cm_player_v1";
+
+  function getPlayerPrefs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PLAYER_KEY) || "{}");
+      const repeat = ["off", "all", "one"].includes(raw.repeat) ? raw.repeat : "off";
+      const autoplayNext = raw.autoplayNext !== false;
+      return { repeat, autoplayNext };
+    } catch {
+      return { repeat: "off", autoplayNext: true };
+    }
+  }
+
+  function setPlayerPrefs(next) {
+    const prefs = { ...getPlayerPrefs(), ...next };
+    localStorage.setItem(PLAYER_KEY, JSON.stringify(prefs));
+    return prefs;
+  }
+
+  function openTrackModal(track, options = {}) {
     const ytId = CM.util.youtubeId(track.youtubeUrl);
     const hasAudio = Boolean(track.audioUrl);
     const playlist = CM.Store.listTracks();
@@ -516,39 +535,114 @@ CM.ui = (() => {
         </div>
         <div class="track-modal__body">
           ${nav}
-          <span class="eyebrow">Из архива культа</span>
+          <span class="eyebrow">Из архива музыки</span>
           <h2 class="track-modal__title">${esc(track.title)}</h2>
           <div class="prose prose--small">${paragraphs(track.description)}</div>
           ${track.tags?.length ? `<div class="tag-row">${track.tags.map((tag) => `<span class="tag">#${esc(tag)}</span>`).join("")}</div>` : ""}
           <div class="track-modal__actions">
             ${favButton("track", track.id)}
+            ${hasAudio ? `
+              <button class="player-toggle" type="button" data-player-autoplay aria-pressed="false" title="Автопереход к следующему треку">Авто: вкл</button>
+              <button class="player-toggle" type="button" data-player-repeat aria-pressed="false" title="Режим повтора">Повтор: выкл</button>
+            ` : ""}
           </div>
           <div class="track-modal__player" data-modal-focus tabindex="-1">
             ${
               hasAudio
-                ? `<audio controls autoplay src="${esc(track.audioUrl)}"></audio>`
+                ? `<audio controls ${options.autoplay === false ? "" : "autoplay"} src="${esc(track.audioUrl)}"></audio>`
                 : ytId
                   ? youtubeEmbed(ytId, track.title, CM.util.isShorts(track.youtubeUrl))
-                  : `<div class="embed embed--empty">Аудио недоступно</div>`
+                  : `<div class="embed embed--empty">Нечего проигрывать</div>`
             }
           </div>
-          <p class="track-modal__note">Плеер загружается только после нажатия play, чтобы не тормозить страницу.</p>
+          <p class="track-modal__note">${hasAudio ? "Трек играет локально из архива. Можно включить автопереход и повтор." : "Плеер появляется только после нажатия play, чтобы не тормозить страницу."}</p>
         </div>
       </div>`;
     const modal = openModal({ title: track.title, body, className: "modal--track", wide: true });
+
+    function syncPlayerControls() {
+      const prefs = getPlayerPrefs();
+      const autoplayBtn = modal.root.querySelector("[data-player-autoplay]");
+      const repeatBtn = modal.root.querySelector("[data-player-repeat]");
+      if (autoplayBtn) {
+        autoplayBtn.classList.toggle("is-active", prefs.autoplayNext);
+        autoplayBtn.setAttribute("aria-pressed", prefs.autoplayNext ? "true" : "false");
+        autoplayBtn.textContent = `Авто: ${prefs.autoplayNext ? "вкл" : "выкл"}`;
+      }
+      if (repeatBtn) {
+        const active = prefs.repeat !== "off";
+        repeatBtn.classList.toggle("is-active", active);
+        repeatBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        const label = prefs.repeat === "one" ? "Повтор: трек" : prefs.repeat === "all" ? "Повтор: все" : "Повтор: выкл";
+        repeatBtn.textContent = label;
+        repeatBtn.title = "Режим повтора: выкл / все / один трек";
+      }
+    }
+
+    function goTo(step, auto) {
+      if (!hasNav) return;
+      const target = playlist[(index + step + playlist.length) % playlist.length];
+      openTrackModal(target, { autoplay: auto !== false });
+    }
 
     if (hasNav) {
       modal.root.querySelectorAll("[data-track-step]").forEach((button) => {
         button.addEventListener("click", () => {
           const step = Number(button.getAttribute("data-track-step"));
-          const target = playlist[(index + step + playlist.length) % playlist.length];
-          openTrackModal(target);
+          goTo(step, true);
         });
+      });
+    }
+
+    const audio = modal.root.querySelector("audio");
+    if (audio) {
+      syncPlayerControls();
+
+      const autoplayBtn = modal.root.querySelector("[data-player-autoplay]");
+      const repeatBtn = modal.root.querySelector("[data-player-repeat]");
+      if (autoplayBtn) {
+        autoplayBtn.addEventListener("click", () => {
+          const prefs = getPlayerPrefs();
+          setPlayerPrefs({ autoplayNext: !prefs.autoplayNext });
+          syncPlayerControls();
+        });
+      }
+      if (repeatBtn) {
+        repeatBtn.addEventListener("click", () => {
+          const prefs = getPlayerPrefs();
+          const nextRepeat = prefs.repeat === "off" ? "all" : prefs.repeat === "all" ? "one" : "off";
+          setPlayerPrefs({ repeat: nextRepeat });
+          syncPlayerControls();
+        });
+      }
+
+      audio.addEventListener("ended", () => {
+        const prefs = getPlayerPrefs();
+        if (prefs.repeat === "one") {
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
+          return;
+        }
+        if (!hasNav) {
+          if (prefs.repeat === "all") {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+          }
+          return;
+        }
+        const isLast = index === playlist.length - 1;
+        if (prefs.repeat === "all") {
+          goTo(1, true);
+          return;
+        }
+        if (prefs.autoplayNext && !isLast) {
+          goTo(1, true);
+        }
       });
     }
   }
 
-  function openTextModal(text) {
+function openTextModal(text) {
     const body = `
       <article class="lore-reader">
         <span class="eyebrow">${esc(text.source)}</span>
