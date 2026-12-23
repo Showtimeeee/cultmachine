@@ -660,7 +660,7 @@ CM.ui = (() => {
       : "";
 
     const bg = text.image
-      ? `<div class="lore-reader__bg" aria-hidden="true"><img src="${esc(text.image)}" alt=""><span class="lore-reader__bg-shade"></span></div>`
+      ? `<div class="lore-reader__bg" aria-hidden="true"><img src="${esc(text.image)}" alt="" loading="eager" decoding="async"><span class="lore-reader__bg-shade"></span></div>`
       : "";
     const body = `
       <article class="lore-reader ${text.image ? "lore-reader--has-bg" : ""}">

@@ -1460,16 +1460,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.45) brightness(0.42) blur(1px);
-  transform: scale(1.02);
+  filter: saturate(0.5) brightness(0.58) blur(0px);
+  transform: scale(1.01);
 }
 
 .lore-reader__bg-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 9, 8, 0.48) 0%, rgba(10, 9, 8, 0.72) 35%, rgba(10, 9, 8, 0.88) 100%),
-    radial-gradient(ellipse at top, rgba(0,0,0,0.15), rgba(0,0,0,0.55));
+    linear-gradient(180deg, rgba(10, 9, 8, 0.35) 0%, rgba(10, 9, 8, 0.62) 40%, rgba(10, 9, 8, 0.84) 100%),
+    radial-gradient(ellipse at top, rgba(0,0,0,0.08), rgba(0,0,0,0.45));
 }
 
 .lore-reader__content {
