@@ -67,6 +67,36 @@ CM.content = {
       createdAt: "2026-12-05T11:00:00.000Z"
     },
     {
+      id: "video-short-EvoAouDrHts",
+      topicId: "topic-paint",
+      title: "Короткий шорт: момент покраса",
+      slug: "short-moment-pokrasa-evoa",
+      youtubeUrl: "https://youtube.com/shorts/EvoAouDrHts",
+      description:
+        "Короткий шорт о процессе покраса миниатюры: быстрый взгляд на рабочий момент и детали.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Покрас", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-23T10:00:00.000Z"
+    },
+    {
+      id: "video-short-FwGfhJLxoEw",
+      topicId: "topic-paint",
+      title: "Короткий шорт: миниатюра крупным планом",
+      slug: "short-miniatyura-krupnym-planom-fw",
+      youtubeUrl: "https://youtube.com/shorts/FwGfhJLxoEw",
+      description:
+        "Короткий ролик с крупным планом миниатюры и акцентом на фактуру, цвет и настроение.",
+      cover: "",
+      gallery: [],
+      tags: ["Warhammer", "Покрас", "Shorts"],
+      featured: false,
+      published: true,
+      createdAt: "2026-12-23T10:05:00.000Z"
+    },
+    {
       id: "video-short-zBB0rd5QD0M",
       topicId: "topic-paint",
       title: "Короткий шорт: финальные акценты",
